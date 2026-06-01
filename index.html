@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bharat Nayak – Sr Application Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f1e2e;
+    --gold: #c8973a;
+    --gold-light: #e8b85a;
+    --cream: #f7f3ee;
+    --slate: #4a5568;
+    --light: #ffffff;
+    --border: #e2d9ce;
+    --tag-bg: #eef2f7;
+    --tag-color: #2d4a6e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(200,151,58,0.08);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,151,58,0.05);
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .name span { color: var(--gold); }
+
+  .title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .contact-row a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .contact-row a:hover { color: var(--gold-light); }
+
+  .contact-row span { display: flex; align-items: center; gap: 6px; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 40px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 50px;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 44px; }
+
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label .icon {
+    width: 28px; height: 28px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* SUMMARY */
+  .summary-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .summary-list li {
+    font-size: 0.92rem;
+    color: var(--slate);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .summary-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+    top: 4px;
+  }
+
+  /* EXPERIENCE */
+  .job { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+  .job:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .job-header { margin-bottom: 14px; }
+
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .job-company {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .job-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-top: 4px;
+  }
+
+  .job-meta span { display: flex; align-items: center; gap: 5px; }
+
+  .job-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .job-bullets li {
+    font-size: 0.88rem;
+    color: var(--slate);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .job-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.72rem;
+    top: 5px;
+  }
+
+  .sub-bullets {
+    list-style: none;
+    margin-top: 6px;
+    padding-left: 16px;
+  }
+
+  .sub-bullets li {
+    font-size: 0.85rem;
+    color: var(--slate);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+
+  .sub-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* PAST EXPERIENCE */
+  .past-exp {
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-size: 0.88rem;
+  }
+
+  .past-exp p { color: rgba(255,255,255,0.7); margin-bottom: 10px; }
+
+  .past-exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .past-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .past-item strong { color: var(--gold-light); font-size: 0.88rem; }
+  .past-item span { color: rgba(255,255,255,0.55); font-size: 0.78rem; }
+
+  /* SIDEBAR */
+  .sidebar section { margin-bottom: 36px; }
+
+  /* SKILLS */
+  .skill-group { margin-bottom: 20px; }
+
+  .skill-group-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--slate);
+    margin-bottom: 10px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-color);
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    border: 1px solid #d6e0ee;
+  }
+
+  .tag.gold {
+    background: #fdf3e3;
+    color: #8a5e1a;
+    border-color: #e8c98a;
+  }
+
+  /* EDUCATION */
+  .edu-item { margin-bottom: 16px; }
+  .edu-degree { font-weight: 600; font-size: 0.92rem; color: var(--navy); }
+  .edu-school { font-size: 0.85rem; color: var(--slate); }
+
+  /* CERTIFICATIONS */
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .cert-list li {
+    font-size: 0.85rem;
+    color: var(--slate);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .cert-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.65rem;
+    top: 5px;
+  }
+
+  /* PROFESSIONAL DEV */
+  .pd-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .pd-list li {
+    font-size: 0.83rem;
+    color: var(--slate);
+    padding-left: 16px;
+    position: relative;
+  }
+  .pd-list li::before {
+    content: '○';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 3px;
+  }
+
+  /* DOWNLOAD BTN */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-top: 16px;
+    transition: background 0.2s;
+  }
+  .download-btn:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 28px;
+    font-size: 0.82rem;
+    color: var(--slate);
+    border-top: 1px solid var(--border);
+    background: white;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .container { grid-template-columns: 1fr; padding: 30px 20px; }
+    header { padding: 40px 20px; }
+    .name { font-size: 2.2rem; }
+    .past-exp-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="name">Bharat <span>Nayak</span></div>
+    <div class="title">Sr. Application Architect &amp; Engineer</div>
+    <div class="contact-row">
+      <span>📍 Tracy, CA</span>
+      <a href="tel:4088581440">📞 (408) 858-1440</a>
+      <a href="mailto:bharatnyk17@gmail.com">✉️ bharatnyk17@gmail.com</a>
+      <a href="https://linkedin.com/in/bbn2025" target="_blank">🔗 linkedin.com/in/bbn2025</a>
+      <a href="https://github.com/nbharatn" target="_blank">💻 github.com/nbharatn</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- MAIN COLUMN -->
+  <main>
+
+    <!-- SUMMARY -->
+    <section>
+      <div class="section-label"><div class="icon">✦</div> Professional Summary</div>
+      <ul class="summary-list">
+        <li>15+ years of senior IT leadership experience across large enterprises including <strong>NetApp, Google, Symantec, Sun Microsystems, and Oracle</strong></li>
+        <li>Proven expertise in managing <strong>full lifecycle ERP implementations</strong> from strategy through delivery</li>
+        <li>Deep experience in <strong>IT strategy, data architecture, and enterprise data management</strong> for complex, large-scale environments</li>
+        <li>Hands-on experience leveraging <strong>AI and machine learning</strong> to modernize enterprise systems, automate workflows, and drive intelligent decision-making at scale</li>
+        <li>Passionate about <strong>intelligent automation</strong> — streamlining manual processes, reducing operational overhead, and accelerating business outcomes through modern automation frameworks</li>
+        <li>Experienced in applying <strong>data-driven insights and AI-powered analytics</strong> to optimize enterprise operations and support strategic leadership decisions</li>
+        <li>Strong <strong>project management capabilities</strong> with a track record of delivering complex, cross-functional IT initiatives on time and within budget</li>
+        <li>Exceptional <strong>interpersonal and collaboration skills</strong> with ability to engage and influence effectively at all organizational levels</li>
+      </ul>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section>
+      <div class="section-label"><div class="icon">◈</div> Experience</div>
+
+      <!-- HealthEquity -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Sr. Application Architect</div>
+          <div class="job-company">HealthEquity</div>
+          <div class="job-meta">
+            <span>📍 Remote</span>
+            <span>🗓 Jan 2024 – Present</span>
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Enabled AI-powered capabilities within NetSuite to streamline Finance team month-end close processes and automate exception handling, reducing manual intervention and improving close cycle efficiency</li>
+          <li>Redesigned end-to-end Procurement architecture to establish a centralized procurement framework, consolidating payment processing and tax management into a unified, scalable operational model</li>
+          <li>Orchestrated the Unified Billing initiative across multiple finance application sources, harmonizing disparate billing workflows into a single, standardized process to improve accuracy and revenue visibility</li>
+          <li>Implemented a comprehensive Data Archive and Purge strategy to optimize application performance, significantly reducing data footprint and improving system response times across enterprise finance platforms</li>
+          <li>Deployed NSAW and NSPB solutions for the FP&amp;A team, enabling advanced financial planning, budgeting, and analytics capabilities to support data-driven forecasting and strategic decision-making</li>
+          <li>Redesigned enterprise integration architecture to incorporate AI-driven exception management, enabling real-time detection, routing, and resolution of data anomalies across connected financial systems</li>
+          <li>Led the redesign of critical business processes including Revenue Recognition and Dunning workflows, improving process compliance, reducing revenue leakage, and enhancing customer collections efficiency</li>
+        </ul>
+      </div>
+
+      <!-- Upland Software -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Sr. Application Analyst</div>
+          <div class="job-company">Upland Software</div>
+          <div class="job-meta">
+            <span>📍 Remote</span>
+            <span>🗓 Mar 2023 – Dec 2023</span>
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Spearheaded the end-to-end implementation of Zone Billing, establishing a robust and scalable billing framework to support complex enterprise billing requirements and improve invoicing accuracy</li>
+          <li>Led the enterprise-wide deployment of Concur for Expense Management, streamlining employee expense reporting, approval workflows, and policy compliance across the organization</li>
+          <li>Implemented a CRM-based Case Management solution for software products, enhancing customer support operations and driving measurable gains in customer satisfaction</li>
+          <li>Redesigned Finance Revenue and Expense Allocation frameworks, establishing standardized methodologies to improve financial reporting accuracy and cost transparency</li>
+          <li>Led the implementation of Zuora for Revenue Recognition, enabling automated, compliant, and auditable revenue recognition processes in alignment with ASC 606 standards</li>
+          <li>Redesigned and automated the Approval Process within NetSuite, replacing manual workflows with intelligent rule-based automation — reducing cycle times and strengthening internal controls</li>
+        </ul>
+      </div>
+
+      <!-- CapellaSpace -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Sr. Architect</div>
+          <div class="job-company">CapellaSpace</div>
+          <div class="job-meta">
+            <span>📍 Hybrid – San Francisco, CA</span>
+            <span>🗓 Aug 2021 – Mar 2023</span>
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Implemented RF-Smart to streamline and automate warehouse management operations, enhancing inventory accuracy and improving end-to-end warehouse efficiency across distribution operations</li>
+          <li>Orchestrated the integration of critical third-party platforms into the enterprise ecosystem, including:
+            <ul class="sub-bullets">
+              <li><strong>Concur</strong> for automated expense management and policy-compliant reimbursement workflows</li>
+              <li><strong>Bill.com</strong> for accounts payable automation, accelerating invoice processing and vendor payment cycles</li>
+              <li><strong>Aras</strong> for Product Lifecycle Management (PLM), enabling structured product data governance</li>
+            </ul>
+          </li>
+          <li>Deployed Manufacturing (MFG) and Advanced Inventory modules, delivering enhanced operational visibility, production planning capabilities, and real-time inventory control</li>
+          <li>Enabled end-to-end Accounts Payable Automation leveraging Bill Capture, Shared Vendor Bill, and GL Plug-in solutions — reducing manual data entry and strengthening financial controls</li>
+          <li>Rolled out enterprise-wide reporting and analytics via Power BI, integrating with NetSuite Data Warehouse to deliver cross-functional dashboards and real-time financial insights</li>
+        </ul>
+      </div>
+
+      <!-- Riverbed -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Sr. Manager – IT Applications</div>
+          <div class="job-company">Riverbed Technology</div>
+          <div class="job-meta">
+            <span>📍 Sunnyvale, CA</span>
+            <span>🗓 Oct 2015 – Mar 2021</span>
+          </div>
+        </div>
+        <ul class="job-bullets">
+          <li>Led end-to-end Oracle NetSuite Cloud ERP implementation across Finance, Revenue Management (ASC 606), Order to Cash, and Procure to Pay — delivering a fully integrated enterprise platform</li>
+          <li>Architected critical system integrations including Salesforce CRM, Licensing application, and Citibank banking connectivity with automated reconciliation</li>
+          <li>Spearheaded RMA process modernization and implemented Export Compliance via Global Trade Management (GTM), strengthening regulatory adherence and streamlining reverse logistics</li>
+          <li>Delivered multiple high-impact cross-functional initiatives including Partner Onboarding via UPS B2B platform, Renewal Manager deployment with Concentrix, CPQ enhancements, and Workday HCM implementation</li>
+          <li>Led enterprise business process mapping sessions, translating complex business needs into scalable technical solutions through automated workflows, custom scripts, and advanced reporting tools</li>
+          <li>Built and optimized saved searches, financial reports, and executive dashboards, enabling real-time analytical insights and data-driven decision-making across business units</li>
+          <li>Managed NetSuite semi-annual upgrades including release impact assessment, regression testing, and new functionality adoption across the enterprise</li>
+          <li>Drove continuous improvement initiatives focused on application performance, scalability, and business value optimization across the enterprise ERP ecosystem</li>
+        </ul>
+      </div>
+
+      <!-- Past Experience -->
+      <div class="past-exp">
+        <p><strong style="color:var(--gold-light)">Earlier Career (2009 – 2015)</strong> — Enterprise IT roles at leading technology organizations:</p>
+        <div class="past-exp-grid">
+          <div class="past-item"><strong>NetApp</strong><span>Feb 2013 – Sep 2015</span></div>
+          <div class="past-item"><strong>Cisco</strong><span>Jun 2012 – Jan 2013</span></div>
+          <div class="past-item"><strong>NetApp</strong><span>Nov 2010 – May 2012</span></div>
+          <div class="past-item"><strong>Google</strong><span>Jan 2010 – Nov 2010</span></div>
+          <div class="past-item"><strong>Symantec</strong><span>Jun 2009 – Jan 2010</span></div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- EDUCATION -->
+    <section>
+      <div class="section-label"><div class="icon">🎓</div> Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">Master of Computer Applications</div>
+        <div class="edu-school">India</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">AI / ML / Deep Learning using Python</div>
+        <div class="edu-school">IIT Kanpur</div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section>
+      <div class="section-label"><div class="icon">✔</div> Certifications</div>
+      <ul class="cert-list">
+        <li>NetSuite Certified SuiteFoundation</li>
+        <li>NetSuite Certified Administrator</li>
+        <li>Scrum Master Certificate (SMC)</li>
+        <li>Oracle E-Business Suite Essentials for Implementers (IZO-204 R12)</li>
+      </ul>
+    </section>
+
+    <!-- PROFESSIONAL DEVELOPMENT -->
+    <section>
+      <div class="section-label"><div class="icon">◎</div> Professional Development</div>
+      <ul class="pd-list">
+        <li>The Five Choices of Extraordinary Productivity</li>
+        <li>Security Awareness for IT Professionals</li>
+        <li>The Building Blocks of Building Trust</li>
+        <li>Leading Productive Meetings</li>
+        <li>Crucial Conversations</li>
+      </ul>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section>
+      <div class="section-label"><div class="icon">⚙</div> Technical Skills</div>
+      <div class="skill-group">
+        <div class="skill-group-title">ERP Platforms</div>
+        <div class="skill-tags">
+          <span class="tag gold">Oracle NetSuite</span>
+          <span class="tag gold">Oracle EBS</span>
+          <span class="tag gold">Workday</span>
+          <span class="tag gold">Oracle Cloud</span>
+          <span class="tag gold">Snowflake</span>
+          <span class="tag gold">Talend (ETL)</span>
+          <span class="tag gold">DBT (Data Build Tool)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI & Data</div>
+        <div class="skill-tags">
+          <span class="tag">AI/ML & Deep Learning</span>
+          <span class="tag">Vector Databases</span>
+          <span class="tag">AWS Bedrock</span>
+          <span class="tag">Python</span>
+          <span class="tag">Data Warehouse</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Databases</div>
+        <div class="skill-tags">
+          <span class="tag">Oracle</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">Salesforce</span>
+          <span class="tag">Zuora</span>
+          <span class="tag">Concur</span>
+          <span class="tag">Bill.com</span>
+          <span class="tag">Cursor AI</span>
+          <span class="tag">RF-Smart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP SKILLS -->
+    <section>
+      <div class="section-label"><div class="icon">★</div> Leadership Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Cross-functional Leadership</span>
+        <span class="tag">Conflict Resolution</span>
+        <span class="tag">Stakeholder Communication</span>
+        <span class="tag">Strategic Planning</span>
+        <span class="tag">OKRs & KPI Tracking</span>
+        <span class="tag">Budget Management</span>
+        <span class="tag">Prioritization & Tradeoffs</span>
+      </div>
+    </section>
+
+  </aside>
+
+</div>
+
+<footer>
+  © 2026 Bharat Nayak &nbsp;·&nbsp; Tracy, CA &nbsp;·&nbsp;
+  <a href="mailto:bharatnyk17@gmail.com" style="color:var(--gold);text-decoration:none;">bharatnyk17@gmail.com</a>
+</footer>
+
+</body>
+</html>
